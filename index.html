@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>현승 ♥ 지원 결혼합니다</title>
+  <meta name="description" content="2027년 1월 31일 일요일 오후 12시 10분 · 수원 파티웨딩유 2층 아모르홀" />
+  <meta property="og:title" content="현승 ♥ 지원 결혼합니다" />
+  <meta property="og:description" content="2027년 1월 31일 일요일 오후 12시 10분 · 수원 파티웨딩유 2층 아모르홀" />
+  <meta property="og:image" content="assets/hero.webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Hahmlet:wght@400;500&display=swap" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+    <button type="button" class="music-btn" id="musicBtn" aria-label="배경음악 재생/정지">
+      <span id="musicLabel">Music</span>
+      <span class="music-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+    </button>
+    <audio id="bgm" src="assets/bgm.mp3" loop preload="metadata"></audio>
+
+    <!-- 1. Hero -->
+    <section class="hero">
+      <img class="hero-photo" src="assets/hero.webp" alt="고현승 ♥ 박지원 웨딩 사진" />
+      <div class="hero-gradient" aria-hidden="true"></div>
+      <img class="hero-script" src="assets/will-you-marry-me.svg" alt="Will You Marry Me?" />
+      <div class="hero-text">
+        <div class="hero-names">
+          <span>현승</span>
+          <span class="amp">&amp;</span>
+          <span>지원</span>
+        </div>
+        <div class="hero-date">2027년 1월 31일 일요일 오후 12시 10분</div>
+        <div class="hero-venue">파티웨딩유 2층 아모르홀</div>
+      </div>
+    </section>
+
+    <!-- 2. INVITATION -->
+    <section class="block">
+      <h2 class="section-title">INVITATION</h2>
+      <p class="greeting-text">잘 맞는 사람을 만났습니다.
+같아서 잘 맞는 줄 알았는데
+알고 보니 달라도 괜찮은 사람이었습니다.
+그래서 오래 함께하려 합니다.
+저희의 설레는 첫걸음에 함께해 주세요.</p>
+      <div class="couple-grid">
+        <div class="couple-col">
+          <div class="parents">고태준·강영순의 아들</div>
+          <div class="name">고현승</div>
+        </div>
+        <div class="couple-col">
+          <div class="parents">박병설·김주란의 딸</div>
+          <div class="name">박지원</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 예식 일정 -->
+    <section class="block tight">
+      <h2 class="section-title">예식 일정</h2>
+      <p class="schedule-sub">2027년 1월 31일 일요일 오후 12시 10분</p>
+      <div class="calendar-card">
+        <div class="cal-month">1월</div>
+        <div class="cal-divider"></div>
+        <div class="cal-grid" id="calGrid"></div>
+        <div class="countdown-wrap">
+          <div class="countdown-grid">
+            <div class="cd-unit">
+              <div class="cd-label">Day</div>
+              <div class="cd-num" id="cdDay">--</div>
+            </div>
+            <div class="cd-sep">:</div>
+            <div class="cd-unit">
+              <div class="cd-label">Hour</div>
+              <div class="cd-num" id="cdHour">--</div>
+            </div>
+            <div class="cd-sep">:</div>
+            <div class="cd-unit">
+              <div class="cd-label">Min</div>
+              <div class="cd-num" id="cdMin">--</div>
+            </div>
+            <div class="cd-sep">:</div>
+            <div class="cd-unit">
+              <div class="cd-label">Sec</div>
+              <div class="cd-num" id="cdSec">--</div>
+            </div>
+          </div>
+          <p class="dday-caption" id="ddayCaption">고현승 ♥ 박지원의 결혼식까지</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 갤러리 -->
+    <section class="block flush">
+      <h2 class="section-title">갤러리</h2>
+      <div class="gallery-grid" id="galleryGrid"></div>
+      <p class="gallery-hint">클릭하면 이미지를 크게 보실 수 있습니다.</p>
+    </section>
+
+    <!-- 5. 예식 장소 안내 -->
+    <section class="block flush">
+      <h2 class="section-title">예식 장소 안내</h2>
+      <div class="venue-header">
+        <p class="venue-name">파티웨딩유<span class="venue-hall">2층 아모르홀</span></p>
+        <div class="venue-addr-row">
+          <span>경기 수원시 권선구 세화로 218</span>
+          <button type="button" class="btn-inline-copy" id="copyAddrBtn">주소 복사</button>
+        </div>
+      </div>
+      <div class="map-box">
+        <iframe
+          src="https://maps.google.com/maps?q=37.271481,126.995310&amp;z=16&amp;output=embed"
+          title="파티웨딩유 위치 지도"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+        <div class="map-caption">
+          <p class="mc-title">파티웨딩유</p>
+          <p class="mc-addr">경기 수원시 권선구 세화로 218</p>
+        </div>
+      </div>
+      <div class="navi-row">
+        <a class="navi-btn" target="_blank" rel="noopener noreferrer" href="https://map.naver.com/p/search/%EA%B2%BD%EA%B8%B0%20%EC%88%98%EC%9B%90%EC%8B%9C%20%EA%B6%8C%EC%84%A0%EA%B5%AC%20%EC%84%B8%ED%99%94%EB%A1%9C%20218%20%ED%8C%8C%ED%8B%B0%EC%9B%A8%EB%94%A9%EC%9C%A0">네이버지도</a>
+        <button type="button" class="navi-btn" id="tmapBtn">T MAP</button>
+        <a class="navi-btn" target="_blank" rel="noopener noreferrer" href="https://map.kakao.com/link/to/%ED%8C%8C%ED%8B%B0%EC%9B%A8%EB%94%A9%EC%9C%A0,37.27148119298639,126.9953097278201">카카오내비</a>
+      </div>
+    </section>
+
+    <!-- 6. 셔틀 버스 -->
+    <section class="block">
+      <h2 class="section-title">셔틀 버스</h2>
+      <div class="notice-list">
+        <div class="notice-card">
+          <h3>예식장</h3>
+          <p>수원역 13번 출구 앞 10분 간격 운행</p>
+        </div>
+        <div class="notice-card">
+          <h3>군산</h3>
+          <p>군산월명종합경기장 정문
+오전 8시 30분 출발
+전북 70바 3909</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. 마음 전하실 곳 -->
+    <section class="block">
+      <h2 class="section-title">마음 전하실 곳</h2>
+      <p class="account-desc">전해주시는 따뜻한 축하의 마음을 오래도록 간직하며 행복한 모습으로 보답하며 살겠습니다.</p>
+      <div class="accordion-wrap" id="accordionWrap"></div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p class="f-names">고현승 ♥ 박지원</p>
+      <p class="f-date">2027. 01. 31 · 수원 파티웨딩유</p>
+    </footer>
+  </div>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="사진 크게 보기">
+    <div class="lb-top">
+      <div class="lb-counter" id="lbCounter">1 / 18</div>
+      <button type="button" class="lb-close" id="lbClose" aria-label="닫기">✕</button>
+    </div>
+    <div class="lb-stage" id="lbStage">
+      <button type="button" class="lb-nav lb-prev" id="lbPrev" aria-label="이전 사진">‹</button>
+      <img class="lb-img" id="lbImg" src="" alt="웨딩 갤러리 사진" />
+      <button type="button" class="lb-nav lb-next" id="lbNext" aria-label="다음 사진">›</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
