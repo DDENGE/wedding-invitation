@@ -201,22 +201,22 @@
     copyText("경기 수원시 권선구 세화로 218 파티웨딩유", "티맵 검색용 주소가 복사되었습니다");
   });
 
-  // Account accordions (masked for public repository)
+  // Account accordions
   const groups = [
     {
       title: "신랑 측",
       accounts: [
-        { relation: "신랑", holder: "고현승", bank: "토스뱅크", masked: "****-****-****" },
-        { relation: "아버지", holder: "고태준", bank: "우리은행", masked: "***-******-**-***" },
-        { relation: "어머니", holder: "강영순", bank: "NH농협", masked: "******-**-******" }
+        { relation: "신랑", holder: "고현승", bank: "토스뱅크", number: "1000-4519-4314" },
+        { relation: "아버지", holder: "고태준", bank: "우리은행", number: "030-233291-12-201" },
+        { relation: "어머니", holder: "강영순", bank: "NH농협", number: "527019-52-214755" }
       ]
     },
     {
       title: "신부 측",
       accounts: [
-        { relation: "신부", holder: "박지원", bank: "우리은행", masked: "****-***-******" },
-        { relation: "아버지", holder: "박병설", bank: "신한은행", masked: "***-***-******" },
-        { relation: "어머니", holder: "김주란", bank: "국민은행", masked: "******-**-******" }
+        { relation: "신부", holder: "박지원", bank: "우리은행", number: "1002-566-425196" },
+        { relation: "아버지", holder: "박병설", bank: "신한은행", number: "110-219-793999" },
+        { relation: "어머니", holder: "김주란", bank: "국민은행", number: "674302-94-100953" }
       ]
     }
   ];
@@ -244,15 +244,15 @@
       info.innerHTML = `<div class="rel">${acc.relation}</div><div class="holder">${acc.holder}</div>`;
       const numEl = document.createElement("div");
       numEl.className = "num";
-      numEl.textContent = `${acc.bank} ${acc.masked}`;
+      numEl.textContent = `${acc.bank} ${acc.number}`;
       info.appendChild(numEl);
 
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "acc-btn";
-      btn.textContent = "비공개";
+      btn.textContent = "복사";
       btn.addEventListener("click", () => {
-        showToast("공개 보호를 위해 가려진 계좌입니다");
+        copyText(`${acc.bank} ${acc.number}`, `${acc.holder}님 계좌번호가 복사되었습니다`);
       });
 
       row.appendChild(info);
