@@ -81,7 +81,7 @@
     const dow = (startDow + day - 1) % 7;
     const cell = document.createElement("div");
     let cls = "cal-cell";
-    if (day === 31) {
+    if (day === 30) {
       cls += " d-day";
     } else if (day === 1 || dow === 0) {
       cls += " sun";
@@ -95,8 +95,8 @@
     calGrid.appendChild(cell);
   }
 
-  // Countdown to 2027-01-31 12:10:00 KST
-  const targetMs = new Date("2027-01-31T12:10:00+09:00").getTime();
+  // Countdown to 2027-01-30 12:10:00 KST
+  const targetMs = new Date("2027-01-30T12:10:00+09:00").getTime();
   const cdDay = document.getElementById("cdDay");
   const cdHour = document.getElementById("cdHour");
   const cdMin = document.getElementById("cdMin");
@@ -118,7 +118,7 @@
     cdSec.textContent = pad(s);
 
     const dayDiff = Math.ceil(
-      (new Date("2027-01-31T00:00:00+09:00").getTime() - new Date(new Date().toDateString()).getTime()) / 86400000
+      (new Date("2027-01-30T00:00:00+09:00").getTime() - new Date(new Date().toDateString()).getTime()) / 86400000
     );
     if (diff > 0) {
       const remain = Math.max(0, Math.ceil(diff / 86400000));
